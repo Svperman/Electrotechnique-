@@ -2,102 +2,232 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>ÉlectroLab – Câblage</title>
-  <meta name="description" content="Simulateur interactif de câblage électrotechnique : habitat, commande industrielle, moteurs.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ÉlectroLab – Simulateur de câblage électrotechnique gratuit</title>
+  <meta name="description" content="Apprenez le câblage électrique sans risque : tirez les fils au doigt, le circuit est simulé en temps réel et vos exercices sont corrigés automatiquement. Gratuit, sans compte, hors ligne.">
   <meta name="theme-color" content="#151b26">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/app.css">
+  <meta property="og:title" content="ÉlectroLab – Simulateur de câblage électrotechnique">
+  <meta property="og:description" content="Câblez, testez, faites-vous corriger. Gratuit, sans compte, fonctionne hors ligne.">
+  <meta property="og:image" content="img/apercu.png">
+  <script>
+    // Application installée (écran d'accueil) : on ouvre directement le plan de câblage.
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('app.html');
+  </script>
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="topbar">
-    <button id="btnMenu" class="ibtn" aria-label="Menu">☰</button>
-    <div class="brand"><span class="bolt">⚡</span><span class="bname">ÉlectroLab</span></div>
-    <div class="seg" id="tools" role="group" aria-label="Outil">
-      <button data-tool="wire" class="active" title="Câbler : touchez une borne puis une autre">🔌<span class="hide-s"> Câbler</span></button>
-      <button data-tool="measure" title="Multimètre : touchez deux bornes">📟<span class="hide-s"> Mesurer</span></button>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- 1. En-tête -->
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="./" aria-label="ÉlectroLab, accueil"><span class="bolt" aria-hidden="true">⚡</span>ÉlectroLab</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#schemas">Schémas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-sm" href="app.html">Ouvrir l'application</a>
     </div>
-    <div class="colors" id="colors" aria-label="Couleur du fil"></div>
-    <div class="spacer"></div>
-    <span id="offline" class="offbadge" role="status" hidden title="Pas d'internet : l'application fonctionne normalement, votre travail est enregistré sur l'appareil.">📴<span class="hide-s"> Hors connexion</span></span>
-    <button id="btnUndo" class="ibtn" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
-    <button id="btnLib" class="pbtn">📚<span class="hide-s"> Schémas</span></button>
   </header>
 
-  <div id="exbar" class="exbar" hidden>
-    <div class="extitle"><span id="exMode" class="tag"></span> <b id="exTitle"></b></div>
-    <div class="exactions">
-      <button id="btnCheck" class="pbtn ok">✔ Vérifier</button>
-      <button id="btnConsigne" class="sbtn">Consigne</button>
+  <main id="contenu">
+    <!-- 2. Hero -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow">Simulateur de câblage · habitat &amp; industrie</p>
+          <h1>Câblez pour de vrai.<br><span class="hl">Sans prendre le jus.</span></h1>
+          <p class="lead">Posez les appareils, tirez les fils de borne à borne, mettez sous tension.
+            ÉlectroLab simule votre montage en temps réel et vous dit précisément ce qui ne va pas.</p>
+          <div class="cta-row">
+            <a class="btn" href="app.html">Commencer à câbler<span aria-hidden="true"> →</span></a>
+            <a class="btn btn-ghost" href="#schemas">Voir les 17 schémas</a>
+          </div>
+          <p class="reassure">Gratuit · Sans compte · Fonctionne hors connexion</p>
+        </div>
+        <figure class="hero-visual" aria-label="Schéma animé d'un va-et-vient : deux interrupteurs commandent une lampe">
+          <svg viewBox="0 0 420 300" role="img" aria-hidden="true">
+            <defs>
+              <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2c3648"/></pattern>
+              <radialGradient id="glow"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd23f" stop-opacity=".35"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="420" height="300" fill="url(#g)"/>
+            <!-- disjoncteur -->
+            <rect x="24" y="40" width="54" height="86" rx="6" fill="#e8edf5"/><rect x="38" y="64" width="26" height="30" rx="3" fill="#3da9fc"/>
+            <text x="51" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#151b26">10 A</text>
+            <!-- interrupteurs -->
+            <rect x="150" y="190" width="64" height="64" rx="10" fill="#e8edf5"/><rect class="rocker r1" x="166" y="204" width="32" height="36" rx="4" fill="#cfd7e3"/>
+            <rect x="290" y="190" width="64" height="64" rx="10" fill="#e8edf5"/><rect class="rocker r2" x="306" y="204" width="32" height="36" rx="4" fill="#cfd7e3"/>
+            <!-- fils -->
+            <path d="M78 60 H120 V222 H150" fill="none" stroke="#8b4a1c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M214 212 H290" fill="none" stroke="#d1792e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M214 232 H290" fill="none" stroke="#d1792e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M354 222 H384 V120 H330" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M78 106 H100 V40 H240 V110 H264" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linecap="round"/>
+            <path class="flow" d="M78 60 H120 V222 H150 M214 212 H290 M354 222 H384 V120 H330" fill="none" stroke="#ffe27a" stroke-width="2" stroke-dasharray="4 14" stroke-linecap="round"/>
+            <!-- lampe -->
+            <circle class="halo" cx="290" cy="110" r="70" fill="url(#glow)"/>
+            <circle class="bulb" cx="290" cy="110" r="26" fill="#3a4458" stroke="#e8edf5" stroke-width="3"/>
+            <path d="M278 110 l8 -8 l8 16 l8 -8" fill="none" stroke="#151b26" stroke-width="2"/>
+          </svg>
+          <figcaption>Va-et-vient : la lampe s'allume depuis l'un ou l'autre interrupteur.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Contenu principal : proposition de valeur -->
+    <section id="fonctionnalites" class="section">
+      <div class="wrap">
+        <h2 class="sec-title">Tout l'atelier, dans votre poche</h2>
+        <p class="sec-sub">Pas de tableau pédagogique à réserver, pas de matériel à acheter : un téléphone suffit pour s'entraîner autant de fois que nécessaire.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true">🔌</div>
+            <h3>Câblez au doigt</h3>
+            <p>Touchez une borne, puis une autre : le fil est posé. Repiquage, couleurs normalisées (phase, neutre, terre) et annulation illimitée.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">⚡</div>
+            <h3>Une vraie simulation</h3>
+            <p>Réseau TT 230/400 V calculé en temps réel : court-circuit, défaut à la terre, surcharge, sens de rotation et couplage des moteurs.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">✔</div>
+            <h3>Corrigé comme à l'examen</h3>
+            <p>« Vérifier » manœuvre votre montage comme un examinateur et indique précisément ce qui ne fonctionne pas, et pourquoi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Preuve : chiffres vérifiables -->
+    <section class="proof" aria-label="ÉlectroLab en chiffres">
+      <div class="wrap">
+        <ul class="stats">
+          <li><b>35</b><span>composants</span></li>
+          <li><b>17</b><span>schémas corrigés</span></li>
+          <li><b>0</b><span>cookie, compte ou pub</span></li>
+          <li><b>100 %</b><span>utilisable hors ligne</span></li>
+          <li><b>MIT</b><span>code source ouvert</span></li>
+        </ul>
+        <p class="proof-note">Pensé pour les élèves de CAP, bac pro et BTS électrotechnique, leurs enseignants, et les curieux qui veulent comprendre leur installation.</p>
+      </div>
+    </section>
+
+    <!-- 5. Contenu de soutien : bénéfices + schémas -->
+    <section id="schemas" class="section">
+      <div class="wrap split">
+        <figure class="shot">
+          <img src="img/apercu.png" width="1200" height="800" loading="lazy" alt="Capture d'écran d'ÉlectroLab : plan de câblage d'un va-et-vient avec palette de composants et panneau de propriétés.">
+        </figure>
+        <div>
+          <h2 class="sec-title left">Du simple allumage à l'étoile-triangle</h2>
+          <ul class="checks">
+            <li><b>Mode Exercice ou Solution</b> : câblez vous-même, ou étudiez le montage terminé.</li>
+            <li><b>Multimètre intégré</b> : mesurez la tension entre deux bornes, comme sur le terrain.</li>
+            <li><b>Les erreurs ont des conséquences</b> : le disjoncteur déclenche, le différentiel 30 mA saute, la bobine grille.</li>
+            <li><b>Votre travail est gardé</b> sur l'appareil, exportable en fichier pour le rendre à un enseignant.</li>
+          </ul>
+          <p class="chips-label">Ouvrir un exercice directement :</p>
+          <ul class="chips">
+            <li><a href="app.html?schema=simple">Simple allumage</a></li>
+            <li><a href="app.html?schema=vv">Va-et-vient</a></li>
+            <li><a href="app.html?schema=telerupteur">Télérupteur</a></li>
+            <li><a href="app.html?schema=minuterie">Minuterie</a></li>
+            <li><a href="app.html?schema=prises">Prises protégées</a></li>
+            <li><a href="app.html?schema=volet">Volet roulant</a></li>
+            <li><a href="app.html?schema=chauffeeau">Chauffe-eau HC</a></li>
+            <li><a href="app.html?schema=automaintien">Auto-maintien</a></li>
+            <li><a href="app.html?schema=direct">Démarrage direct</a></li>
+            <li><a href="app.html?schema=inversion">Inversion de sens</a></li>
+            <li><a href="app.html?schema=etoiletriangle">Étoile-triangle</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="section alt">
+      <div class="wrap narrow">
+        <h2 class="sec-title">Questions fréquentes</h2>
+        <div class="faq">
+          <details>
+            <summary>ÉlectroLab est-il vraiment gratuit ?</summary>
+            <p>Oui, entièrement. Pas d'abonnement, pas de publicité, pas de version « premium ». Le code est publié sous licence MIT.</p>
+          </details>
+          <details>
+            <summary>Faut-il créer un compte ?</summary>
+            <p>Non. Ouvrez la page et commencez à câbler. Vos montages sont enregistrés sur votre appareil, rien n'est envoyé sur un serveur.</p>
+          </details>
+          <details>
+            <summary>Ça marche sur téléphone et sans internet ?</summary>
+            <p>Oui. Sur Android (Chrome) : menu ⋮ → « Installer l'application ». Sur iPhone (Safari) : Partager → « Sur l'écran d'accueil ». Une fois ouverte une première fois, l'application fonctionne hors connexion.</p>
+          </details>
+          <details>
+            <summary>Est-ce que ça remplace la norme ou l'habilitation ?</summary>
+            <p>Non. ÉlectroLab est un outil pédagogique pour comprendre et s'entraîner. Il ne remplace ni la norme NF C 15-100, ni une formation, ni l'habilitation électrique pour intervenir sur une installation réelle.</p>
+          </details>
+          <details>
+            <summary>Un enseignant peut-il l'utiliser en classe ?</summary>
+            <p>Oui. Chaque élève travaille sur son propre appareil, puis exporte son montage en fichier <code>.electrolab.json</code> que l'enseignant peut ouvrir. Il est aussi possible d'ajouter ses propres schémas (voir le dépôt GitHub).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Appel à l'action final -->
+    <section class="final">
+      <div class="wrap narrow center">
+        <h2>Votre premier va‑et‑vient vous attend.</h2>
+        <p>Deux minutes suffisent pour poser trois appareils, tirer cinq fils et voir la lampe s'allumer.</p>
+        <a class="btn btn-lg" href="app.html?schema=vv">Câbler un va-et-vient<span aria-hidden="true"> →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Pied de page -->
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="./"><span class="bolt" aria-hidden="true">⚡</span>ÉlectroLab</a>
+        <p class="muted">Simulateur pédagogique de câblage électrotechnique.</p>
+      </div>
+      <nav aria-label="Produit">
+        <h3>Produit</h3>
+        <ul>
+          <li><a href="app.html">Application</a></li>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#schemas">Schémas</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Aide">
+        <h3>Aide</h3>
+        <ul>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="https://github.com/Svperman/Electrotechnique-/issues">Signaler un problème</a></li>
+          <li><a href="https://github.com/Svperman/Electrotechnique-">Code source</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Informations légales">
+        <h3>Légal</h3>
+        <ul>
+          <li><a href="legal.html#mentions">Mentions légales</a></li>
+          <li><a href="legal.html#confidentialite">Confidentialité</a></li>
+          <li><a href="legal.html#accessibilite">Accessibilité</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
+    <div class="wrap foot-bottom muted">Licence MIT · Aucun cookie · Outil pédagogique, ne remplace pas la NF C 15-100.</div>
+  </footer>
 
-  <div class="main">
-    <aside id="palette" class="palette">
-      <div class="phead"><b>Composants</b><button class="ibtn close-s" data-close="palette" aria-label="Fermer">✕</button></div>
-      <input id="psearch" class="psearch" type="search" placeholder="Rechercher…" aria-label="Rechercher un composant">
-      <div id="plist"></div>
-    </aside>
-
-    <main id="stage" class="stage">
-      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Plan de câblage : touchez une borne puis une autre pour tirer un fil">
-        <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2c3648" stroke-width="1"/></pattern>
-          <pattern id="grid5" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#grid)"/><path d="M100 0H0V100" fill="none" stroke="#34405a" stroke-width="1.5"/></pattern>
-          <radialGradient id="glowg"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g id="vp">
-          <rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#grid5)"/>
-          <g id="lcomps"></g>
-          <g id="lwires"></g>
-          <g id="lterms"></g>
-          <g id="lover"></g>
-        </g>
-      </svg>
-      <div id="meter" class="meter" hidden>
-        <div class="mscreen"><span id="mval" aria-live="polite">— — —</span><small>V ~</small></div>
-        <div class="mhint" id="mhint">Touchez la 1ʳᵉ borne (pointe rouge)</div>
-        <button id="mclear" class="sbtn">Effacer</button>
-      </div>
-      <div id="hint" class="hint"></div>
-      <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
-      <div class="zoombar">
-        <button id="zIn" class="ibtn" aria-label="Zoom avant">＋</button>
-        <button id="zOut" class="ibtn" aria-label="Zoom arrière">－</button>
-        <button id="zFit" class="ibtn" aria-label="Recentrer">⤢</button>
-      </div>
-      <button id="fabAdd" class="fab">＋ Composant</button>
-      <button id="fabInfo" class="fab2" aria-label="Propriétés et journal">ⓘ</button>
-    </main>
-
-    <aside id="inspector" class="inspector">
-      <div class="phead"><b>Propriétés</b><button class="ibtn close-s" data-close="inspector" aria-label="Fermer">✕</button></div>
-      <div id="insp"></div>
-      <div class="phead sub"><b>Journal</b><button id="btnClearLog" class="sbtn">Vider</button></div>
-      <div id="log" class="log"></div>
-    </aside>
-  </div>
-
-  <div id="menu" class="menu" hidden>
-    <button data-m="new">🗋 Nouveau circuit vierge</button>
-    <button data-m="lib">📚 Bibliothèque de schémas</button>
-    <button data-m="save">💾 Enregistrer (fichier)</button>
-    <button data-m="open">📂 Ouvrir un fichier</button>
-    <button data-m="clearwires">✂ Retirer tous les fils</button>
-    <button data-m="reset">⟲ Réinitialiser les états</button>
-    <button data-m="install" id="mInstall" hidden>📲 Installer l'application</button>
-    <button data-m="help">❓ Aide</button>
-    <a class="mlink" href="legal.html">⚖ Mentions légales &amp; confidentialité</a>
-  </div>
-  <input type="file" id="fileIn" accept=".json,application/json" hidden>
-
-  <dialog id="dlg" class="dlg"><div id="dlgBody"></div></dialog>
-
-  <noscript><p style="padding:20px">ÉlectroLab est un simulateur interactif de câblage électrotechnique : il nécessite JavaScript. <a href="legal.html">Mentions légales et confidentialité</a>.</p></noscript>
-  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
 </body>
 </html>

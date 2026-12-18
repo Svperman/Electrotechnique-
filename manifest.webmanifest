@@ -3,7 +3,7 @@
   "short_name": "ÉlectroLab",
   "description": "Simulateur interactif de câblage électrotechnique : habitat, commande industrielle, moteurs.",
   "lang": "fr",
-  "start_url": "./",
+  "start_url": "app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

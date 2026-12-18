@@ -1,9 +1,9 @@
 // Service worker : ÉlectroLab fonctionne entièrement hors connexion.
 // Stratégie « copie locale d'abord » : l'application s'ouvre instantanément depuis le cache,
 // même sans réseau, et se met à jour en arrière-plan quand internet est disponible.
-const CACHE = 'electrolab-v3';
-const FILES = ['./', 'index.html', 'legal.html', 'css/app.css', 'js/app.js', 'js/components.js', 'js/engine.js', 'js/solver.js',
-  'js/library.js', 'js/checker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'electrolab-v4';
+const FILES = ['./', 'index.html', 'app.html', 'legal.html', 'css/app.css', 'js/app.js', 'js/components.js', 'js/engine.js', 'js/solver.js',
+  'js/library.js', 'js/checker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'css/landing.css', 'img/apercu.png'];
 
 self.addEventListener('install', (e) => {
   // cache: 'reload' évite de remplir le cache avec une version périmée du cache HTTP
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (e) => {
     const fresh = await update;
     if (fresh) return fresh;
     // Hors connexion et fichier jamais vu : on renvoie l'application
-    if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+    if (req.mode === 'navigate') return (await cache.match(new URL(req.url).pathname.endsWith('app.html') ? 'app.html' : 'index.html')) || Response.error();
     return Response.error();
   })());
 });

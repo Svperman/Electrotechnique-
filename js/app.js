@@ -800,8 +800,16 @@ updateExbar();
 eng.settle();
 render();
 renderInspector();
-if (!had) loadSchema(SCHEMAS.find((s) => s.id === 'vv'), true);
-if (!had) setTimeout(openLibrary, 400);
+// Lien direct depuis la page d'accueil : app.html?schema=<id> ouvre l'exercice
+const wanted = new URLSearchParams(location.search).get('schema');
+const wantedSchema = wanted && SCHEMAS.find((s) => s.id === wanted);
+if (wanted) history.replaceState(null, '', location.pathname);
+if (wantedSchema && (!had || !circuit.components.length || confirm(`Ouvrir l'exercice « ${wantedSchema.title} » ? Votre plan de travail actuel sera remplacé.`))) {
+  loadSchema(wantedSchema, false);
+} else {
+  if (!had) loadSchema(SCHEMAS.find((s) => s.id === 'vv'), true);
+  if (!had) setTimeout(openLibrary, 400);
+}
 
 let lastT = performance.now();
 setInterval(() => {

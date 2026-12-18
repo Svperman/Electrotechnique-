@@ -6,7 +6,8 @@
 - Usage pédagogique uniquement : ne remplace pas la norme NF C 15-100 ni l'habilitation électrique.
 
 ## Pages
-- [Application](./index.html) : plan de câblage, palette de 35 composants, bibliothèque de 17 schémas (va-et-vient, télérupteur, démarrage direct, inversion de sens, étoile-triangle…) avec correction automatique.
+- [Accueil](./index.html) : présentation, fonctionnalités, questions fréquentes.
+- [Application](./app.html) : plan de câblage, palette de 35 composants, bibliothèque de 17 schémas (va-et-vient, télérupteur, démarrage direct, inversion de sens, étoile-triangle…) avec correction automatique.
 - [Mentions légales, confidentialité, cookies et CGU](./legal.html)
 
 ## Code source

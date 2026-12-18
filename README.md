@@ -34,7 +34,7 @@ borne** au doigt ou à la souris, et le circuit est **simulé électriquement en
 Aucune compilation : c'est un site statique (HTML/CSS/JavaScript modules).
 
 ```bash
-python3 -m http.server 8000   # puis ouvrir http://localhost:8000
+python3 -m http.server 8000   # accueil : http://localhost:8000 · appli : /app.html
 npm test                      # vérifie que les 17 solutions passent leurs scénarios
 ```
 
@@ -55,6 +55,8 @@ Le workflow `.github/workflows/pages.yml` publie le site à chaque push sur `mai
 
 | Fichier | Rôle |
 |---|---|
+| `index.html`, `css/landing.css` | Page d'accueil (présentation, FAQ) ; `app.html?schema=<id>` ouvre un exercice |
+| `app.html` | L'application (plan de câblage) |
 | `js/components.js` | Bibliothèque des composants (bornes, comportement, dessin) |
 | `js/engine.js`, `js/solver.js` | Moteur de simulation (analyse nodale complexe) |
 | `js/library.js` | Schémas, solutions et scénarios de vérification |
